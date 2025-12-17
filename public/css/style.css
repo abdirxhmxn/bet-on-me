@@ -1,0 +1,964 @@
+/* Keep :root and * at the top */
+
+:root {
+  --color-black: rgb(60, 51, 77);
+  --color-white: rgb(235, 232, 232);
+  --color-yellow: rgb(255, 205, 26);
+  --color-foam-green: rgb(174, 223, 194);
+  --color-sky-blue: rgb(182, 215, 284);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  /* font-family: "Helvetica Neue", helvetica, arial, sans-serif; */
+  line-height: 1.4;
+  color: var(--color-black);
+}
+
+html {
+  background-color: var(--color-foam-green);
+}
+
+/* This is connected to JS and controls the toggle on/off of the clock
+  @author: Justin Jimenez
+  */
+
+#wholeClock {
+  display: none;
+}
+
+/* This is connected to JS and controls the toggle on/off of the button for users to join the challenge */
+
+#joinChallenge {
+  display: none;
+}
+
+/* login and sign up modals START */
+
+#login-modal button[type="submit"] {
+  background-color: var(--color-light-coral);
+  color: var(--bg-dark-gray);
+  font-weight: 500;
+  font-size: 1.3rem;
+  border: none;
+}
+
+.modal-body input {
+  background-color: var(--color-white);
+}
+
+.modal-body input:focus {
+  background-color: var(--color-white);
+}
+
+.modal-body label {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: .02rem;
+}
+
+
+.login-modal {
+  border: 2px solid var(--color-black);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.modal-body {
+  background-color: var(--color-foam-green);
+  color: var(--color-yellow);
+
+}
+
+.modal-body button {
+  background-color: var(--color-yellow);
+  border: 1px solid var(--color-black);
+  color: var(--color-black);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.modal-body button:hover {
+  background-color: var(--color-sky-blue);
+  border: 1px solid var(--color-black);
+  color: var(--color-black);
+}
+
+.login-modal a {
+  color: var(--color-light-coral);
+}
+
+.login-modal h5 {
+  font-size: 0;
+  padding: .5rem;
+}
+
+.login-modal a:hover {
+  color: var(--color-back);
+}
+
+.login-modal .btn-close {
+  background-color: var(--color-back);
+  height: .8rem;
+  width: .8rem;
+
+}
+
+.login-modal input:focus,
+.home-container input:focus {
+  /* background-color: var(--color-pale-yellow); */
+  /* border-color: var(--color-light-coral); */
+  border-width: .1rem;
+}
+
+.login-modal .form-text {
+  color: var(--color-black);
+}
+
+/* login and sign up modals END */
+
+/* Home page START */
+
+.home-container {
+  min-height: 81vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--color-white);
+  margin-bottom: -4rem;
+}
+
+.home-container .home-body {
+  flex: 1;
+  margin-bottom: 4rem;
+  align-items: center;
+  background-color: var(--color-white);
+  padding: 4rem 1.5rem 4rem 1.5rem;
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 60%;
+  margin: auto;
+  min-width: 352px;
+  background-color: var(--color-yellow);
+  width: 100%;
+  padding: 8rem;
+}
+
+.home-header h1 {
+  text-align: center;
+  color: var(--color-black);
+  font-size: 3.5rem;
+  font-weight: bold;
+  /* color: white;
+  -webkit-text-stroke: 6px var(--color-black);
+  paint-order: stroke fill;
+  letter-spacing: 2px; */
+}
+
+.home-header p {
+  text-align: center;
+  color: var(--color-black);
+  margin: 0;
+}
+
+.home-body {
+  display: flex;
+  gap: 2rem;
+  padding: .5rem;
+  justify-content: center;
+}
+
+.home-body section {
+  border-radius: 2rem;
+  flex: 1;
+  padding: .5rem;
+  margin: 2rem 0;
+  background-color: var(--color-sky-blue);
+  max-width: 500px;
+  border: 1px solid var(--color-black);
+}
+
+.max-users{
+  text-align: center;
+  font-weight: 700;
+}
+
+.home-body section input {
+  max-width: 20rem;
+  border: 1px solid var(--color-black);
+}
+
+.home-body .create,
+.home-body .join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 269px;
+  min-width: 350px;
+  border-radius: .5rem;
+  border: 1px solid var(--color-black);
+}
+
+.home-body .create form {
+  width: 60%;
+  margin-bottom: 1.5rem;
+}
+
+.home-body .create #sendInviteBtn {
+  width: 100%;
+}
+
+.home-body button {
+  font-size: 1.4rem;
+  background-color: var(--color-yellow);
+  color: var(--color-black);
+  border-color: var(--color-black);
+}
+
+.home-body button:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.home-body section {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-body section:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+@media screen and (max-width: 1000px) {
+  .home-container {
+    padding-bottom: 2rem;
+  }
+
+  .home-container .create,
+  .home-container .join {
+    min-height: 252px;
+  }
+
+  .home-container .home-body {
+    flex-direction: column;
+    gap: .3rem;
+    margin-bottom: 2rem;
+    align-items: center;
+  }
+
+  .home-body section {
+    margin-bottom: 0;
+  }
+
+  .home-header {
+    padding: 6rem 2rem;
+  }
+
+  .custom-header,
+  .custom-footer {
+    padding: 1rem 0;
+  }
+}
+
+@media screen and (max-width: 460px) {
+  .home-container .create form {
+    width: 80%;
+  }
+}
+
+@media screen and (max-width: 390px) {
+  .home-container .create form {
+    width: 90%;
+  }
+}
+
+/* Home page END */
+/* CSS for Fixed Header & Footer */
+header {
+  /* position: fixed; Makes it stick to the viewport */
+  top: 0;
+  /* Sticks to the top */
+  width: 100%;
+  /* Stretches across the screen */
+  z-index: 10;
+  /* Keeps it on top */
+  /* Add height, background, etc. */
+}
+
+footer {
+  /* position: fixed; Makes it stick to the viewport */
+  bottom: 0;
+  /* Sticks to the bottom */
+  width: 100%;
+  /* Stretches across the screen */
+  z-index: 10;
+  /* Keeps it on top */
+  /* Add height, background, etc. */
+}
+
+.landing-page-main {
+  background-color: var(--color-foam-green);
+  /* max-width: 1470px; */
+  /* margin: 0 auto; */
+}
+
+.landing-page-main .bright {
+  color: var(--color-black);
+}
+
+.about-section .row {
+  margin: 0;
+}
+
+.landing-page-main .lead {
+  color: var(--color-black);
+}
+
+.landing-page-main .about-app {
+  background-color: var(--color-white);
+}
+
+.landing-page-main .transparent {
+  background-color: rgba(0, 0, 0, 0);
+}
+
+
+/* .landing-page-main .rounded-box {
+  border-radius: 2rem;
+  border: 2px solid var(--color-golden-brown);
+} */
+
+.landing-page-top {
+  background-color: var(--color-sky-blue);
+  width: 100%;
+  padding: 4rem 2rem;
+  color: var(--color-black)
+}
+
+.landing-page-top .btn-hero {
+  border: 1px solid var(--color-black);
+  background-color: var(--color-foam-green);
+  padding: .5rem 2rem;
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: var(--color-black);
+}
+
+.landing-page-top .btn-hero:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.timeline-card .btns-container {
+  display: flex;
+  gap: .3rem;
+  justify-content: center;
+  align-items: center;
+}
+
+#resetChallenge,
+#fetchButton,
+#endGameBtn,
+#leaveTeamBtn {
+  border: 1px solid var(--color-black);
+  background-color: var(--color-yellow);
+  font-weight: bold;
+  font-size: 1rem;
+  padding: .4rem;
+  color: var(--color-black);
+  display: block;
+  border-radius: 6px;
+}
+
+#resetChallenge:hover,
+#fetchButton:hover,
+#endGameBtn:hover #leaveTeamBtn:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.landing-page-main .dashed {
+  border: 2px dashed var(--color-golden-brown);
+}
+
+.landing-page-main .card-detail {
+  background-color: var(--bg-dark-gray);
+  border-top: 2px solid var(--color-golden-brown);
+  height: 160px;
+  border-bottom-left-radius: 2rem;
+  border-bottom-right-radius: 2rem
+}
+
+.landing-page-main .card-content {
+  text-align: center;
+}
+
+.landing-page-main .card-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+}
+
+.landing-page-main .about {
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ~~~~~~~!!!!!!!!!!!!TEAM PAGE CSS!!!!!!!~~~~~~~~ */
+/* ~~~~~~~!!!!!!!!!!!! START !!!!!!!~~~~~~~~ */
+card-body {
+  background: var(--color-gray);
+  border-bottom-left-radius: 2rem;
+  border-bottom-right-radius: 2rem;
+}
+
+.user-card.card {
+  background-color: var(--color-sky-blue);
+  color: var(--color-black);
+  border: 1px solid var(--color-black)
+}
+
+
+.team-progress-container {
+  background: var(--color-gray);
+  min-height: 100vh;
+  padding: 3rem 0;
+}
+
+.team-progress-container .card-body {
+  border: 1px solid var(--color-black);
+}
+
+.team-card {
+  background: var(--color-sky-blue);
+  min-height: 85vh;
+}
+
+.team-card-header {
+  background-color: var(--color-foam-green);
+  padding: 1.5rem;
+  border-left: 1px solid var(--color-black);
+  border-right: 1px solid var(--color-black);
+  border-top: 1px solid var(--color-black);
+}
+
+.team-card-header * {
+  font-size: 2rem;
+}
+
+
+.group-name-section {
+  border-bottom: 2px solid rgb(60, 51, 77);
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-black);
+}
+
+.group-name-section h3 {
+  font-size: 2rem;
+}
+
+.group-name-section span:not(strong),
+.code-container .small {
+  color: gray;
+}
+
+.group-name-section span strong,
+.code-container strong {
+  font-weight: bolder;
+  font-size: 1.5rem;
+  border: 2px dashed var(--color-black);
+  padding: .4rem .8rem;
+  margin-left: .3rem;
+}
+
+.group-name-title {
+  color: #DEB887;
+  font-size: 2rem;
+}
+
+.user-card {
+  background: var(--color-gray);
+  border: none;
+  margin-bottom: 1.5rem;
+}
+
+.user-badge {
+  width: 35px;
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #DEB887;
+  color: #000;
+  font-size: 1rem;
+}
+
+.card .wager-badge {
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 1.25rem;
+  padding: .5rem 1rem;
+  min-width: 5rem;
+}
+
+.card .username h5 {
+  font-size: 1.5rem;
+}
+
+.card .progress-container {
+  height: 35px;
+  background: var(--color-yellow);
+  height: 25px;
+}
+
+.progress {
+  border: 2px solid var(--color-black);
+}
+
+.progress .progress-bar {
+  background-color: var(--color-yellow);
+  background-image: linear-gradient(45deg,
+      rgba(255, 255, 255, 0.15) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.15) 75%,
+      transparent 75%,
+      transparent);
+  background-size: 1.3rem 1.3rem;
+}
+
+
+/* Right Side Cards */
+.timeline-card {
+  background: var(--color-gray);
+  border: 2px solid blue;
+}
+
+.timeline-header {
+  background: #513a1a;
+  border: none;
+  padding: 1.5rem;
+}
+
+.timeline-time .flip-clock-divider {
+  margin-right: 1rem;
+}
+
+/* .timeline-time .flip {
+  margin-right: 1rem;
+} */
+
+.timeline-time+h4 {
+  color: gray;
+}
+
+#leaveButton {
+  background-color: var(--color-mustard);
+  color: var(--btn-color);
+  border: 1px solid var(--btn-color);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+#leaveButton:hover {
+  background-color: var(--btn-color);
+  border-color: var(--btn-color);
+  color: white;
+  cursor: pointer;
+}
+
+.cash-jar-card {
+  background: var(--color-gray);
+}
+
+
+
+.cash-jar-icon {
+  font-size: 4rem;
+  color: #DEB887;
+}
+
+.cash-jar-total {
+  color: #F5DEB3;
+}
+
+
+
+.contributions-card {
+  background: #1a1a1a;
+  border: 2px solid #DEB887 !important;
+}
+
+.contributions-header {
+  background: #2a2a2a;
+  border-bottom: 2px solid #DEB887;
+  padding: 1.5rem;
+  color: #DEB887;
+}
+
+.contributions-body {
+  background: #1a1a1a;
+  padding: 1.5rem;
+}
+
+.contribution-item {
+  background: transparent;
+  border-color: #444;
+  color: #fff;
+  padding: 1rem 0.5rem;
+}
+
+.contribution-icon {
+  color: #DEB887;
+}
+
+.contribution-badge {
+  background: #DEB887;
+  color: #000;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+}
+
+/* ~~~~~~~!!!!!!!!!!!!MONEY JAR CSS!!!!!!!~~~~~~~~ */
+/* ~~~~~~~!!!!!!!!!!!! START !!!!!!!~~~~~~~~ */
+
+
+/* Cash Jar Styles */
+.cash-card {
+  position: relative;
+  display: inline-block;
+  margin: 20px auto;
+}
+
+.jar-img {
+  width: 250px;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.cash-card:hover .jar-img {
+  transform: scale(1.05);
+}
+
+.rounded-box {
+  border-radius: 2rem;
+  border: 2px solid var(--btn-color);
+}
+
+.main-cards {
+  background-color: var(--color-sky-blue);
+  width: 100%;
+  padding: 6rem 2rem;
+}
+
+.main-cards .card {
+  /* background-color: var(--color-sky-blue); */
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border-radius: 0;
+  border: 1px solid var(--color-black);
+}
+
+.main-cards .rounded-number {
+  width: 64px;
+  height: 64px;
+  background-color: var(--color-yellow);
+  border: 2px solid var(--color-black);
+  margin-bottom: 1rem;
+  border-radius: 50%;
+}
+
+/* Hover Overlay */
+.hover-jar {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  /* fill parent container */
+
+  opacity: 0;
+  /* start hidden */
+  transition: opacity 0.3s ease;
+}
+
+.hover-jar:hover {
+  opacity: 0.2;
+  /* visible on hover */
+  pointer-events: auto;
+  /* allow interactions if needed */
+}
+
+
+.cash-card:hover .hover-jar {
+  opacity: 1;
+}
+
+/* Big Coins Animation
+.big-coins {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+}
+
+.coin {
+  position: absolute;
+  font-size: 24px;
+  animation: coinDrop 1.5s ease-in infinite;
+}
+
+.coin-1 {
+  left: 30%;
+  animation-delay: 0s;
+}
+
+.coin-2 {
+  left: 50%;
+  animation-delay: 0.5s;
+}
+
+.coin-3 {
+  left: 70%;
+  animation-delay: 1s;
+} */
+
+
+/* Amount List (User Contributions) */
+.amount-list {
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-white);
+  opacity: .9;
+  padding: 15px;
+  border: 1px solid var(--color-black);
+  min-width: 220px;
+  z-index: 10;
+}
+
+.user-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  opacity: 0;
+  animation: fadeInUp 0.5s ease forwards;
+  animation-delay: var(--delay);
+}
+
+.coin-small {
+  font-size: 30px;
+  animation: spin 2s linear infinite;
+  animation-delay: calc(var(--delay) + 0.3s);
+}
+
+.user-line p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Cash Jar Total */
+.cash-jar-total {
+  color: var(--color-mustard);
+}
+
+.cash-jar-label {
+  color: var(--color-mustard);
+}
+
+.col-lg-8,
+.col-lg-4 {
+  min-width: 355px;
+}
+
+@media screen and (max-width: 1139px) {
+  .flex-container {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: .5rem;
+    align-items: flex-start;
+  }
+
+  .flex-container>.col-auto {
+    align-self: flex-start;
+  }
+
+  .flex-container>.col .d-flex {
+    align-items: center !important;
+  }
+}
+
+@media screen and (min-width: 993px) and (max-width: 1200px) {
+  .team-progress-container .row {
+    flex-wrap: nowrap;
+  }
+}
+
+
+/* ~~~~~~~!!!!!!!!!!!!MONEY JAR CSS!!!!!!!~~~~~~~~ */
+/* ~~~~~~~!!!!!!!!!!!!TEAM PAGE CSS!!!!!!!~~~~~~~~ */
+/* ~~~~~~~!!!!!!!!!!!! END !!!!!!!~~~~~~~~ */
+
+.error-page {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 100vw;
+  background-color: var(--color-gray);
+  font-weight: bolder;
+}
+
+.error-page button {
+  border: 1px solid var(--color-black);
+  border: 1px solid #2ec4b6;
+  font-size: 1.3rem;
+}
+
+.error-page button:hover {
+  background-color: var(--color-foam-green);
+  color: var(--color-black);
+}
+
+.error-page pre+pre {
+  transform: scale(0.5);
+  transform-origin: center;
+}
+
+.pDiv {
+  background-color: var(--color-sky-blue);
+}
+
+.user-card .btn-profile {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+
+.user-card .btn-profile label,
+.user-card .btn-config {
+  background-color: var(--color-yellow);
+  color: var(--color-black);
+  font-weight: 500;
+  border: 1px solid var(--color-black);
+  font-size: 1.2rem;
+  padding: .5rem;
+}
+
+.user-card .btn-profile label:hover,
+.user-card .btn-config:hover {
+  background-color: var(--color-black);
+  color: white;
+}
+
+.user-card .btn-foam {
+  background-color: var(--color-foam-green);
+}
+
+.timeline-card,
+.cash-jar-card {
+  min-width: 432px;
+}
+
+.col-lg-4 {
+  min-width: 432px;
+}
+
+.team-card,
+.timeline-card,
+.cash-jar-card {
+  min-width: 333px;
+}
+
+.col-lg-8,
+.col-lg-4 {
+  min-width: 333px;
+}
+
+
+@media screen and (max-width: 1199px) {
+  .team-progress-container .row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 589px) {
+  .user-card .card-body>div {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+
+  .user-card .username {
+    width: 100% !important;
+    margin-bottom: 0.5rem;
+  }
+
+  .user-card .flex-grow-1 {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media screen and (max-width: 484px) {
+  .group-name-section {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .group-name-section span {
+    margin-top: 0.5rem;
+  }
+}
+
+@media screen and (max-width: 431px) {
+
+  .timeline-card,
+  .cash-jar-card,
+  .col-lg-4 {
+    min-width: 100%;
+  }
+}
